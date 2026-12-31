@@ -1,0 +1,88 @@
+# Copyright 2026 OpenHW Group
+#
+# Licensed under the Solderpad Hardware Licence, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://solderpad.org/licenses/
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# Bender manifest for the CV32E40S RTL model. The file list and its order are
+# those of cv32e40s_manifest.flist; the top is cv32e40s_core.
+#
+# Not listed: bhv/cv32e40s_wrapper.sv and the RVFI files, which include the
+# sva/ assertions and rvfi_macros.vh from the verification environment, and
+# so do not compile from this repository alone.
+#
+# The behavioural cells under bhv/ (clock gate, set/reset flip-flops) are
+# listed for the `rtl` target, as in CV32E40P's Bender.yml: an ASIC flow
+# replaces them with technology cells (see the integration chapter of the
+# user manual).
+
+package:
+  name: cv32e40s
+
+sources:
+  include_dirs:
+    - rtl/include
+  files:
+    - rtl/include/cv32e40s_pkg.sv
+    - rtl/cv32e40s_if_c_obi.sv
+    - rtl/cv32e40s_dummy_instr.sv
+    - rtl/cv32e40s_if_stage.sv
+    - rtl/cv32e40s_csr.sv
+    - rtl/cv32e40s_debug_triggers.sv
+    - rtl/cv32e40s_cs_registers.sv
+    - rtl/cv32e40s_register_file.sv
+    - rtl/cv32e40s_register_file_ecc.sv
+    - rtl/cv32e40s_register_file_wrapper.sv
+    - rtl/cv32e40s_write_buffer.sv
+    - rtl/cv32e40s_lsu_response_filter.sv
+    - rtl/cv32e40s_load_store_unit.sv
+    - rtl/cv32e40s_id_stage.sv
+    - rtl/cv32e40s_i_decoder.sv
+    - rtl/cv32e40s_m_decoder.sv
+    - rtl/cv32e40s_b_decoder.sv
+    - rtl/cv32e40s_decoder.sv
+    - rtl/cv32e40s_compressed_decoder.sv
+    - rtl/cv32e40s_sequencer.sv
+    - rtl/cv32e40s_alignment_buffer.sv
+    - rtl/cv32e40s_prefetch_unit.sv
+    - rtl/cv32e40s_mult.sv
+    - rtl/cv32e40s_int_controller.sv
+    - rtl/cv32e40s_clic_int_controller.sv
+    - rtl/cv32e40s_ex_stage.sv
+    - rtl/cv32e40s_wb_stage.sv
+    - rtl/cv32e40s_div.sv
+    - rtl/cv32e40s_alu.sv
+    - rtl/cv32e40s_ff_one.sv
+    - rtl/cv32e40s_popcnt.sv
+    - rtl/cv32e40s_alu_b_cpop.sv
+    - rtl/cv32e40s_controller_fsm.sv
+    - rtl/cv32e40s_controller_bypass.sv
+    - rtl/cv32e40s_controller.sv
+    - rtl/cv32e40s_obi_integrity_fifo.sv
+    - rtl/cv32e40s_instr_obi_interface.sv
+    - rtl/cv32e40s_data_obi_interface.sv
+    - rtl/cv32e40s_prefetcher.sv
+    - rtl/cv32e40s_sleep_unit.sv
+    - rtl/cv32e40s_alert.sv
+    - rtl/cv32e40s_core.sv
+    - rtl/cv32e40s_mpu.sv
+    - rtl/cv32e40s_pma.sv
+    - rtl/cv32e40s_pmp.sv
+    - rtl/cv32e40s_pc_target.sv
+    - rtl/cv32e40s_wpt.sv
+    - rtl/cv32e40s_pc_check.sv
+    - rtl/cv32e40s_rchk_check.sv
+    - rtl/cv32e40s_lfsr.sv
+    - target: rtl
+      files:
+        - bhv/cv32e40s_sim_sffr.sv
+        - bhv/cv32e40s_sim_sffs.sv
+        - bhv/cv32e40s_sim_clock_gate.sv
